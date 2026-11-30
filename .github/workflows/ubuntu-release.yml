@@ -102,10 +102,10 @@ jobs:
               # 3. Build & install libsigrok
               ##############################################
               cd /tmp
-              git clone --depth=1 ${SIGROK_GIT}/libsigrok.git
+              git clone -b afag --depth=1 https://github.com/ramonfelder/libsigrok.git
               cd libsigrok
               ./autogen.sh
-              ./configure --prefix=${PREFIX} --disable-java --disable-python --disable-ruby
+              ./configure --prefix=${PREFIX} --disable-java --disable-python --disable-ruby --disable-ftdi-la
               make -j${NPROC}
               make install
               ldconfig

@@ -86,7 +86,7 @@ jobs:
         run: |
           set -e
           mkdir -p /tmp/sr-build
-          git clone --depth=1 https://github.com/sigrokproject/libsigrok.git /tmp/sr-build/libsigrok
+          git clone -b afag --depth=1 https://github.com/ramonfelder/libsigrok.git /tmp/sr-build/libsigrok
           cd /tmp/sr-build/libsigrok
           ./autogen.sh
           ./configure \
@@ -94,7 +94,8 @@ jobs:
             --enable-cxx \
             --disable-python \
             --disable-java \
-            --disable-ruby
+            --disable-ruby \
+            --disable-ftdi-la
           make -j"$(sysctl -n hw.ncpu)"
           make install
 
