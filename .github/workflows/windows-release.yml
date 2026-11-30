@@ -88,7 +88,8 @@ jobs:
             --enable-cxx \
             --disable-python \
             --disable-java \
-            --disable-ruby
+            --disable-ruby \
+            --disable-ftdi-la
           make -j"$(nproc)"
           make install
 
