@@ -79,7 +79,7 @@ jobs:
           set -e
           REPO_DIR="$PWD"
           mkdir -p /tmp/sr-build
-          git clone --depth=1 https://github.com/sigrokproject/libsigrok.git /tmp/sr-build/libsigrok
+          git clone -b afag --depth=1 https://github.com/ramonfelder/libsigrok.git /tmp/sr-build/libsigrok
           cd /tmp/sr-build/libsigrok
           tr -d '\r' < "$REPO_DIR/patches/libsigrok-windows-usb.patch" | git apply --whitespace=nowarn -
           ./autogen.sh
